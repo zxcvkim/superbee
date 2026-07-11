@@ -2,6 +2,8 @@ package io.github.zxcvkim.superbee;
 
 import org.bukkit.plugin.java.JavaPlugin;
 
+import io.github.zxcvkim.superbee.listeners.SpawnListener;
+
 public class SuperBee extends JavaPlugin {
     private static SuperBee instance;
 
@@ -23,7 +25,7 @@ public class SuperBee extends JavaPlugin {
     }
 
     private void registerListeners() {
-
+        getServer().getPluginManager().registerEvents(new SpawnListener(this), this);
     }
 
     public static SuperBee getInstance() {
