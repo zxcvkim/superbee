@@ -25,8 +25,8 @@ public class BeeFlightTask extends BukkitRunnable {
             return;
         }
 
-        if (rider.getInventory().getItemInMainHand().getType() != Constants.CONTROL_ITEM &&
-            rider.getInventory().getItemInOffHand().getType() != Constants.CONTROL_ITEM) return;
+        if (rider.getInventory().getItemInMainHand().getType() != Constants.SUPERBEE_CONTROL_ITEM &&
+            rider.getInventory().getItemInOffHand().getType() != Constants.SUPERBEE_CONTROL_ITEM) return;
 
         Location riderLoc = rider.getLocation();
         Location newLoc = bee.getLocation();
@@ -34,7 +34,7 @@ public class BeeFlightTask extends BukkitRunnable {
         newLoc.setYaw(riderLoc.getYaw());
         newLoc.setPitch(riderLoc.getPitch());
 
-        Vector direction = riderLoc.getDirection().multiply(Constants.FLIGHT_SPEED);
+        Vector direction = riderLoc.getDirection().multiply(Constants.SUPERBEE_SPEED);
 
         bee.teleport(newLoc); // rotation
         bee.setVelocity(direction);

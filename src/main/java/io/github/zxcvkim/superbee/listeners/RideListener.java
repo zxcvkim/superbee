@@ -29,8 +29,6 @@ public class RideListener implements Listener {
 		Bee bee = (Bee) e.getRightClicked();
 		Player player = e.getPlayer();
 
-		if (!bee.isAdult()) return;
-
 		if (player.getInventory().getItemInMainHand().getType() != Material.AIR) return;
 
 		if (BeeUtil.isSuper(plugin, bee)) {

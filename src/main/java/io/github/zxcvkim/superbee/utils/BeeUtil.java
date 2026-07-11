@@ -14,7 +14,7 @@ import io.github.zxcvkim.superbee.tasks.BeeFlightTask;
 public class BeeUtil {
 
     public static boolean isSuper(SuperBee plugin, Bee bee) {
-        NamespacedKey key = new NamespacedKey(plugin, Constants.PDC_KEY);
+        NamespacedKey key = new NamespacedKey(plugin, Constants.SUPERBEE_PDC_KEY);
         if (!bee.getPersistentDataContainer().has(key, PersistentDataType.INTEGER)) return false;
 
         return true;
