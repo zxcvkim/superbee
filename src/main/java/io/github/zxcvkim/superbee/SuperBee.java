@@ -1,9 +1,12 @@
 package io.github.zxcvkim.superbee;
 
+import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import io.github.zxcvkim.superbee.listeners.RideListener;
 import io.github.zxcvkim.superbee.listeners.SpawnListener;
+import io.github.zxcvkim.superbee.utils.BeeUtil;
 
 public class SuperBee extends JavaPlugin {
     private static SuperBee instance;
@@ -14,6 +17,10 @@ public class SuperBee extends JavaPlugin {
 
         registerCommands();
         registerListeners();
+
+        for (Player player : Bukkit.getOnlinePlayers()) {
+            BeeUtil.startTasks(this, player);
+        }
     }
 
     @Override
